@@ -1,0 +1,39 @@
+{
+  "videos": [
+    {
+      "title": "Pengenalan Dasar Pramusaji",
+      "description": "Video pengenalan tentang tugas dan tanggung jawab pramusaji. Cocok untuk pemula yang baru memulai karir di bidang hospitality.",
+      "driveFileId": "CONTOH_FILE_ID_1",
+      "category": "Dasar",
+      "isDownloadable": true
+    },
+    {
+      "title": "Cara Menyambut Tamu dengan Baik",
+      "description": "Pelajari teknik menyambut tamu dengan ramah dan profesional. Video ini mencakup greeting, body language, dan etika.",
+      "driveFileId": "CONTOH_FILE_ID_2",
+      "category": "Pelayanan",
+      "isDownloadable": true
+    },
+    {
+      "title": "Teknik Membawa Nampan",
+      "description": "Tutorial lengkap cara membawa nampan dengan benar dan aman. Termasuk tips untuk membawa beban berat.",
+      "driveFileId": "CONTOH_FILE_ID_3",
+      "category": "Teknik",
+      "isDownloadable": false
+    },
+    {
+      "title": "Cara Mencatat Pesanan",
+      "description": "Panduan mencatat pesanan tamu dengan akurat menggunakan captain order. Termasuk singkatan-singkatan yang umum digunakan.",
+      "driveFileId": "CONTOH_FILE_ID_4",
+      "category": "Teknik",
+      "isDownloadable": true
+    },
+    {
+      "title": "Handling Complaint",
+      "description": "Cara menangani keluhan tamu dengan profesional. Video ini mengajarkan teknik de-eskalasi dan solusi yang tepat.",
+      "driveFileId": "CONTOH_FILE_ID_5",
+      "category": "Pelayanan",
+      "isDownloadable": false
+    }
+  ]
+}

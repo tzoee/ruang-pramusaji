@@ -1,0 +1,444 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+
+const categories = [
+  {
+    title: 'Pendahuluan',
+    description: 'Pelajari dasar-dasar menjadi pramusaji, mulai dari pengertian, pakaian kerja, hingga syarat-syarat yang diperlukan.',
+    href: '/pendahuluan',
+    icon: 'book',
+  },
+  {
+    title: 'Pengenalan',
+    description: 'Kenali alat-alat yang digunakan pramusaji dan berbagai hal penting lainnya untuk mempersiapkan diri bekerja.',
+    href: '/pengenalan',
+    icon: 'lightbulb',
+  },
+  {
+    title: 'Video Tutorial',
+    description: 'Tonton video tutorial untuk mempelajari teknik-teknik pelayanan secara visual dan praktis.',
+    href: '/video-tutorial',
+    icon: 'play',
+  },
+  {
+    title: 'Pendaftaran',
+    description: 'Siap bergabung? Isi form pendaftaran untuk memulai karir sebagai pramusaji profesional.',
+    href: '/pendaftaran',
+    icon: 'form',
+  },
+];
+
+const stats = [
+  { value: '100+', label: 'Pramusaji Terlatih' },
+  { value: '50+', label: 'Video Tutorial' },
+  { value: '24/7', label: 'Dukungan Online' },
+];
+---
+
+<BaseLayout title="Beranda" description="Portal informasi dan onboarding untuk pramusaji baru. Temukan semua yang perlu kamu ketahui untuk memulai karir sebagai pramusaji.">
+  <!-- Hero Section -->
+  <section class="hero gradient-mesh">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge">Portal Pramusaji #1</span>
+        </div>
+        <h1 class="hero-title">
+          Mulai Karir Sebagai
+          <span class="hero-highlight">Pramusaji Profesional</span>
+        </h1>
+        <p class="hero-description">
+          Portal informasi lengkap untuk pramusaji baru. Pelajari semua yang perlu kamu ketahui 
+          untuk sukses di dunia hospitality dengan panduan terstruktur dan video tutorial.
+        </p>
+        <div class="hero-actions">
+          <a href="/pendahuluan" class="btn btn-primary btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+              <path d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+            Mulai Belajar
+          </a>
+          <a href="/pendaftaran" class="btn btn-outline btn-lg">
+            Daftar Sekarang
+          </a>
+        </div>
+        
+        <div class="hero-stats">
+          {stats.map((stat) => (
+            <div class="stat-item">
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="hero-card hero-card-1">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <span>Materi Lengkap</span>
+        </div>
+        <div class="hero-card hero-card-2">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+              <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <span>Video Tutorial</span>
+        </div>
+        <div class="hero-card hero-card-3">
+          <div class="hero-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <span>Sertifikasi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Materi Pembelajaran</span>
+        <h2 class="section-title">Jelajahi Materi</h2>
+        <p class="section-description">
+          Pilih kategori untuk mulai mempelajari materi yang tersedia. 
+          Semua materi disusun secara sistematis untuk memudahkan pembelajaran.
+        </p>
+      </div>
+      <div class="categories-grid">
+        {categories.map((category, index) => (
+          <CategoryCard {...category} index={index} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-content">
+          <div class="cta-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+          </div>
+          <div class="cta-text">
+            <h2>Ada Pertanyaan?</h2>
+            <p>
+              Jangan ragu untuk menghubungi kami via WhatsApp. Tim kami siap membantu 
+              menjawab pertanyaan seputar pekerjaan pramusaji.
+            </p>
+          </div>
+        </div>
+        <WhatsAppButton variant="large" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero Section */
+  .hero {
+    padding: calc(var(--header-height) + var(--spacing-4xl)) 0 var(--spacing-4xl);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3xl);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero .container {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-content {
+      text-align: left;
+    }
+  }
+
+  .hero-badge {
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-4xl);
+    line-height: 1.1;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  @media (min-width: 768px) {
+    .hero-title {
+      font-size: var(--font-size-5xl);
+    }
+  }
+
+  .hero-highlight {
+    display: block;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-description {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-2xl);
+    max-width: 540px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-description {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: var(--spacing-2xl);
+    justify-content: center;
+    padding-top: var(--spacing-2xl);
+    border-top: 1px solid var(--color-border-light);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-stats {
+      justify-content: flex-start;
+    }
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  @media (min-width: 1024px) {
+    .stat-item {
+      text-align: left;
+    }
+  }
+
+  .stat-value {
+    display: block;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--color-primary);
+  }
+
+  .stat-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    display: none;
+    position: relative;
+    height: 400px;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-visual {
+      display: block;
+    }
+  }
+
+  .hero-card {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    background: var(--color-background);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+    font-weight: 600;
+    color: var(--color-text);
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .hero-card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent-soft);
+    border-radius: var(--radius-xl);
+    color: var(--color-primary);
+  }
+
+  .hero-card-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .hero-card-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .hero-card-2 {
+    top: 40%;
+    right: 5%;
+    animation-delay: 2s;
+  }
+
+  .hero-card-3 {
+    bottom: 15%;
+    left: 20%;
+    animation-delay: 4s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Categories Section */
+  .categories {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-background);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: var(--spacing-3xl);
+  }
+
+  .section-header .badge {
+    margin-bottom: var(--spacing-md);
+  }
+
+  .section-title {
+    font-size: var(--font-size-3xl);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .section-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-lg);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: var(--spacing-lg);
+  }
+
+  @media (min-width: 640px) {
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .categories-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* CTA Section */
+  .cta-section {
+    padding: var(--spacing-4xl) 0;
+    background: var(--color-surface);
+  }
+
+  .cta-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-3xl);
+    background: linear-gradient(135deg, var(--color-gray-800) 0%, var(--color-gray-900) 100%);
+    border-radius: var(--radius-3xl);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .cta-card {
+      flex-direction: row;
+      text-align: left;
+    }
+  }
+
+  .cta-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+    flex: 1;
+  }
+
+  @media (min-width: 768px) {
+    .cta-content {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  .cta-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(37, 211, 102, 0.2);
+    border-radius: var(--radius-2xl);
+    color: var(--color-whatsapp);
+    flex-shrink: 0;
+  }
+
+  .cta-text h2 {
+    font-size: var(--font-size-2xl);
+    color: white;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .cta-text p {
+    color: var(--color-gray-400);
+    margin: 0;
+    max-width: 400px;
+  }
+</style>

@@ -1,0 +1,15 @@
+---
+import CategoryLayout from '../../layouts/CategoryLayout.astro';
+import { getEntry } from 'astro:content';
+
+const entry = await getEntry('pendahuluan', 'pakaian-kerja');
+const { Content } = await entry.render();
+---
+
+<CategoryLayout 
+  title={entry.data.title} 
+  description={entry.data.description}
+  category="pendahuluan"
+>
+  <Content />
+</CategoryLayout>

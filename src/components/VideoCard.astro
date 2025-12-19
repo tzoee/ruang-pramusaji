@@ -1,0 +1,153 @@
+---
+import { buildDriveViewUrl, buildDriveDownloadUrl } from '../utils/urls';
+
+interface Props {
+  title: string;
+  description: string;
+  driveFileId: string;
+  category?: string;
+  isDownloadable: boolean;
+}
+
+const { title, description, driveFileId, category, isDownloadable } = Astro.props;
+
+const viewUrl = buildDriveViewUrl(driveFileId);
+const downloadUrl = buildDriveDownloadUrl(driveFileId);
+---
+
+<article class="video-card">
+  <div class="video-thumbnail">
+    <div class="video-overlay">
+      <div class="play-button">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="video-gradient"></div>
+  </div>
+  <div class="video-content">
+    <div class="video-meta">
+      {category && <span class="badge">{category}</span>}
+    </div>
+    <h3 class="video-title">{title}</h3>
+    <p class="video-description">{description}</p>
+    <div class="video-actions">
+      <a href={viewUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+          <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+        </svg>
+        Buka
+      </a>
+      {isDownloadable && (
+        <a href={downloadUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+            <path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+          </svg>
+          Download
+        </a>
+      )}
+    </div>
+  </div>
+</article>
+
+<style>
+  .video-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+  }
+
+  .video-card:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
+  }
+
+  .video-thumbnail {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--color-gray-700) 0%, var(--color-gray-900) 100%);
+    overflow: hidden;
+  }
+
+  .video-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.3) 0%, rgba(4, 120, 87, 0.5) 100%);
+  }
+
+  .video-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+
+  .play-button {
+    width: 72px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    color: var(--color-primary);
+    box-shadow: var(--shadow-xl);
+    transition: all var(--transition-normal);
+  }
+
+  .play-button svg {
+    width: 32px;
+    height: 32px;
+    margin-left: 4px;
+  }
+
+  .video-card:hover .play-button {
+    transform: scale(1.1);
+    background: white;
+  }
+
+  .video-content {
+    padding: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .video-meta {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .video-title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--spacing-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .video-description {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--spacing-lg);
+    flex-grow: 1;
+  }
+
+  .video-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+  }
+
+  .video-actions .btn {
+    flex: 1;
+  }
+</style>

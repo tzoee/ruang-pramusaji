@@ -1,0 +1,194 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+import { navigation } from '../data/navigation';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <div class="footer-logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </div>
+          <span>Ruang Pramusaji</span>
+        </a>
+        <p class="footer-tagline">
+          Portal informasi dan onboarding untuk pramusaji baru. 
+          Temukan semua yang perlu kamu ketahui untuk memulai karir di dunia hospitality.
+        </p>
+        <div class="footer-cta">
+          <WhatsAppButton variant="default" />
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <div class="footer-column">
+          <h4>Navigasi</h4>
+          <ul>
+            {navigation.slice(0, 4).map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Pendahuluan</h4>
+          <ul>
+            {navigation.find(n => n.href === '/pendahuluan')?.children?.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+        
+        <div class="footer-column">
+          <h4>Pengenalan</h4>
+          <ul>
+            {navigation.find(n => n.href === '/pengenalan')?.children?.map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        &copy; {currentYear} Ruang Pramusaji. Hak cipta dilindungi.
+      </p>
+      <div class="footer-meta">
+        <span>Dibuat dengan ❤️ untuk pramusaji Indonesia</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-gray-900);
+    color: var(--color-gray-400);
+    margin-top: auto;
+  }
+
+  .footer-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3xl);
+    padding: var(--spacing-4xl) 0;
+  }
+
+  @media (min-width: 1024px) {
+    .footer-main {
+      grid-template-columns: 1.5fr 2fr;
+    }
+  }
+
+  .footer-brand {
+    max-width: 360px;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: white;
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .footer-logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border-radius: var(--radius-lg);
+    color: white;
+  }
+
+  .footer-logo-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .footer-tagline {
+    font-size: var(--font-size-sm);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-2xl);
+  }
+
+  @media (min-width: 768px) {
+    .footer-links {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .footer-column h4 {
+    color: white;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-lg);
+  }
+
+  .footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column li {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .footer-column a {
+    color: var(--color-gray-400);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-column a:hover {
+    color: white;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-xl) 0;
+    border-top: 1px solid var(--color-gray-800);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  .footer-copyright {
+    font-size: var(--font-size-sm);
+    margin: 0;
+  }
+
+  .footer-meta {
+    font-size: var(--font-size-sm);
+  }
+</style>

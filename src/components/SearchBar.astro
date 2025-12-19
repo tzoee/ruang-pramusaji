@@ -1,0 +1,273 @@
+---
+import { getSearchableItems } from '../data/navigation';
+
+const searchableItems = getSearchableItems();
+---
+
+<div class="search-container">
+  <div class="search-input-wrapper">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input 
+      type="search" 
+      class="search-input" 
+      placeholder="Cari halaman..." 
+      id="search-input"
+      autocomplete="off"
+    />
+    <kbd class="search-kbd">⌘K</kbd>
+  </div>
+  <div class="search-results" id="search-results">
+    <!-- Results populated by JS -->
+  </div>
+</div>
+
+<script define:vars={{ searchableItems }}>
+  const input = document.getElementById('search-input');
+  const resultsContainer = document.getElementById('search-results');
+
+  function filterPages(query) {
+    if (!query.trim()) return [];
+    const lowerQuery = query.toLowerCase();
+    return searchableItems.filter(item => 
+      item.title.toLowerCase().includes(lowerQuery)
+    );
+  }
+
+  function renderResults(results) {
+    if (results.length === 0) {
+      resultsContainer.innerHTML = `
+        <div class="search-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <span>Tidak ada hasil</span>
+        </div>
+      `;
+      return;
+    }
+
+    resultsContainer.innerHTML = results.map(item => `
+      <a href="${item.href}" class="search-result-item">
+        <div class="search-result-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5l7 7-7 7"/>
+          </svg>
+        </div>
+        <div class="search-result-content">
+          <span class="search-result-title">${item.title}</span>
+          ${item.category ? `<span class="search-result-category">${item.category}</span>` : ''}
+        </div>
+      </a>
+    `).join('');
+  }
+
+  input.addEventListener('input', (e) => {
+    const query = e.target.value;
+    if (query.trim()) {
+      const results = filterPages(query);
+      renderResults(results);
+      resultsContainer.classList.add('open');
+    } else {
+      resultsContainer.classList.remove('open');
+    }
+  });
+
+  input.addEventListener('focus', () => {
+    if (input.value.trim()) {
+      resultsContainer.classList.add('open');
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-container')) {
+      resultsContainer.classList.remove('open');
+    }
+  });
+
+  // Keyboard shortcut
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      input.focus();
+    }
+    if (e.key === 'Escape') {
+      resultsContainer.classList.remove('open');
+      input.blur();
+    }
+  });
+</script>
+
+<style>
+  .search-container {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .search-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: var(--spacing-md);
+    width: 18px;
+    height: 18px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md) var(--spacing-sm) calc(var(--spacing-md) + 28px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    font-size: var(--font-size-sm);
+    background: var(--color-surface);
+    transition: all var(--transition-fast);
+    color: var(--color-text);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: var(--color-background);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+  }
+
+  .search-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .search-kbd {
+    position: absolute;
+    right: var(--spacing-sm);
+    padding: 2px 6px;
+    font-size: 10px;
+    font-family: inherit;
+    background: var(--color-gray-100);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+  }
+
+  .search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: var(--spacing-sm);
+    background: var(--color-background);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    max-height: 320px;
+    overflow-y: auto;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: all var(--transition-fast);
+  }
+
+  .search-results.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .search-result-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background-color var(--transition-fast);
+  }
+
+  .search-result-item:first-child {
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .search-result-item:last-child {
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  }
+
+  .search-result-item:hover {
+    background-color: var(--color-surface);
+  }
+
+  .search-result-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface);
+    border-radius: var(--radius-lg);
+    color: var(--color-text-muted);
+    flex-shrink: 0;
+  }
+
+  .search-result-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .search-result-item:hover .search-result-icon {
+    background: var(--color-primary);
+    color: white;
+  }
+
+  .search-result-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .search-result-title {
+    font-weight: 500;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-result-category {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+  }
+
+  .search-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xl);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .search-empty svg {
+    width: 24px;
+    height: 24px;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .search-container {
+      max-width: 100%;
+    }
+
+    .search-kbd {
+      display: none;
+    }
+  }
+</style>

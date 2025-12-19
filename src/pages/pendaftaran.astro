@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+---
+
+<BaseLayout title="Pendaftaran" description="Isi form pendaftaran untuk memulai karir sebagai pramusaji profesional.">
+  <div class="container">
+    <Breadcrumb pathname="/pendaftaran" />
+    
+    <div class="form-layout">
+      <div class="form-info">
+        <h1 class="page-title">Pendaftaran Pramusaji</h1>
+        <p class="page-description">
+          Siap bergabung dengan tim kami? Isi form pendaftaran di bawah ini untuk memulai 
+          karir sebagai pramusaji profesional.
+        </p>
+        
+        <div class="info-card">
+          <h3>Langkah Selanjutnya</h3>
+          <ol>
+            <li>Isi form pendaftaran dengan lengkap</li>
+            <li>Tim kami akan menghubungi via WhatsApp</li>
+            <li>Jadwalkan interview</li>
+            <li>Mulai bekerja!</li>
+          </ol>
+        </div>
+
+        <div class="contact-card">
+          <h3>Ada Pertanyaan?</h3>
+          <p>Hubungi kami langsung via WhatsApp untuk informasi lebih lanjut.</p>
+          <WhatsAppButton variant="default" />
+        </div>
+      </div>
+
+      <div class="form-container">
+        <form 
+          name="pendaftaran-pramusaji" 
+          method="POST" 
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          action="/sukses"
+          class="registration-form"
+        >
+          <!-- Honeypot field for spam prevention -->
+          <p class="hidden">
+            <label>
+              Jangan isi ini: <input name="bot-field" />
+            </label>
+          </p>
+          
+          <!-- Hidden form name for Netlify -->
+          <input type="hidden" name="form-name" value="pendaftaran-pramusaji" />
+
+          <div class="form-group">
+            <label for="nama" class="form-label">
+              Nama Lengkap <span class="required">*</span>
+            </label>
+            <input 
+              type="text" 
+              id="nama" 
+              name="nama" 
+              class="form-input" 
+              placeholder="Masukkan nama lengkap"
+              required 
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp" class="form-label">
+              No. WhatsApp <span class="required">*</span>
+            </label>
+            <input 
+              type="tel" 
+              id="whatsapp" 
+              name="whatsapp" 
+              class="form-input" 
+              placeholder="Contoh: 081234567890"
+              pattern="[0-9]{10,15}"
+              required 
+            />
+            <span class="form-hint">Pastikan nomor aktif untuk dihubungi</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="form-label">
+              Email (Opsional)
+            </label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-input" 
+              placeholder="contoh@email.com"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="pesan" class="form-label">
+              Pesan Tambahan (Opsional)
+            </label>
+            <textarea 
+              id="pesan" 
+              name="pesan" 
+              class="form-input form-textarea" 
+              placeholder="Tulis pesan atau pertanyaan tambahan..."
+              rows="4"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-submit">
+            Kirim Pendaftaran
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .form-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  @media (min-width: 1024px) {
+    .form-layout {
+      grid-template-columns: 1fr 1.2fr;
+      align-items: start;
+    }
+  }
+
+  .form-info {
+    position: sticky;
+    top: calc(var(--header-height) + var(--spacing-xl));
+  }
+
+  .info-card,
+  .contact-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+  }
+
+  .info-card h3,
+  .contact-card h3 {
+    font-size: var(--font-size-base);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .info-card ol {
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    color: var(--color-text-light);
+  }
+
+  .info-card li {
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .contact-card p {
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .form-container {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--spacing-xl);
+  }
+
+  .registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .required {
+    color: var(--color-primary);
+  }
+
+  .form-hint {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+    margin-top: var(--spacing-xs);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: var(--font-size-base);
+  }
+
+  @media (max-width: 1024px) {
+    .form-info {
+      position: static;
+    }
+  }
+</style>
